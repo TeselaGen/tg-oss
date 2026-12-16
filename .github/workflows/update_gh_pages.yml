@@ -13,9 +13,9 @@ jobs:
     steps:
       # https://github.com/actions/checkout
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
-      - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v3
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
           node-version: 18
       - name: Check if version already deployed
@@ -41,7 +41,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         run: 'echo "Version change found! New version: ${{ steps.check.outputs.version }}"'
 
-      - uses: bahmutov/npm-install@v1
+      - uses: bahmutov/npm-install@20216767ca67f0f7b4d095dc5859c5700a6581cb # v1
         if: steps.check.outputs.changed == 'true'
         with:
           install-command: yarn
@@ -51,14 +51,14 @@ jobs:
 
       - name: Deploy Version  🚀
         if: steps.check.outputs.changed == 'true'
-        uses: JamesIves/github-pages-deploy-action@v4.2.2
+        uses: JamesIves/github-pages-deploy-action@2731bec0dbf2bbf03977acbe88f9977eb7c2fbb7 # v4.2.2
         with:
           branch: gh-pages # The branch the action should deploy to.
           folder: ./demo-dist/${{ matrix.package_name }} # The folder the action should deploy.
           target-folder: ${{ matrix.package_name }}/version/${{steps.check.outputs.version}}
       - name: Deploy Main App  🚀
         if: steps.check.outputs.changed == 'true'
-        uses: JamesIves/github-pages-deploy-action@v4.2.2
+        uses: JamesIves/github-pages-deploy-action@2731bec0dbf2bbf03977acbe88f9977eb7c2fbb7 # v4.2.2
         with:
           branch: gh-pages # The branch the action should deploy to.
           folder: ./demo-dist/${{ matrix.package_name }} # The folder the action should deploy.
